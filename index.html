@@ -106,6 +106,17 @@
           d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
       </svg>
     </a>
+    <div aria-hidden="true" class="my-1 h-px w-6 bg-slate-200 dark:bg-slate-700"></div>
+    <button id="sidebar-music-toggle" type="button" aria-label="Toggle background music"
+      title="Play / Pause Music" aria-pressed="false"
+      class="sidebar-music-toggle flex h-10 w-10 items-center justify-center rounded-xl text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+      <svg data-play-icon aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5.5v13a1 1 0 001.5.87l10-6.5a1 1 0 000-1.74l-10-6.5A1 1 0 008 5.5z" />
+      </svg>
+      <svg data-pause-icon aria-hidden="true" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M7 5h4v14H7zM14 5h4v14h-4z" />
+      </svg>
+    </button>
   </nav>
 
   <!-- Floating Bottom Navigation Bar (Mobile) -->
@@ -143,14 +154,24 @@
       </svg>
       <span>Contact</span>
     </a>
+    <button type="button" data-music-toggle aria-label="Toggle background music" title="Play / Pause Music"
+      aria-pressed="false"
+      class="mobile-music-toggle h-9 w-9 items-center justify-center rounded-xl text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+      <svg data-play-icon aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5.5v13a1 1 0 001.5.87l10-6.5a1 1 0 000-1.74l-10-6.5A1 1 0 008 5.5z" />
+      </svg>
+      <svg data-pause-icon aria-hidden="true" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M7 5h4v14H7zM14 5h4v14h-4z" />
+      </svg>
+    </button>
   </nav>
 
   <main class="mx-auto max-w-5xl px-4 pb-24 md:pb-0 md:pl-24">
     <!-- Hero Section -->
-    <section id="home" class="hero-fade-in flex min-h-screen items-center py-12 md:snap-start">
+    <section id="home" class="flex min-h-screen items-center py-12 md:snap-start">
       <div class="grid w-full grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-12">
         <!-- Kolom Kiri: Teks & CTA -->
-        <div class="order-2 space-y-5 md:order-1 md:col-span-7">
+        <div class="reveal reveal-delay-1 order-2 space-y-5 md:order-1 md:col-span-7">
           <p class="text-xs font-semibold uppercase tracking-[0.35em] text-primary-600 dark:text-primary-500">
             MUHAMAD FARHAN
           </p>
@@ -191,7 +212,7 @@
         </div>
 
         <!-- Kolom Kanan: Foto Profil Oval Interaktif -->
-        <div class="order-1 flex justify-center md:order-2 md:col-span-5 md:justify-end">
+        <div class="reveal reveal-delay-2 order-1 flex justify-center md:order-2 md:col-span-5 md:justify-end">
           <div class="relative w-56 sm:w-64 md:w-72">
             <div
               class="overflow-hidden rounded-[9999px] border-2 border-slate-200 bg-slate-200 shadow-xl dark:border-slate-800 dark:bg-slate-800">
@@ -220,7 +241,9 @@
           </h2>
           <div class="mb-4 h-1 w-16 rounded-full bg-slate-800 dark:bg-slate-200"></div>
           <p class="max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-            A brief introduction to my journey as an Information Systems student &amp; Front-End Web Developer.
+            Catatan singkat perjalanan saya sebagai mahasiswa Sistem Informasi yang merakit antarmuka web bersih lewat
+            front-end dan
+            UI/UX, sembari melangkah ke full-stack dan tetap membumi di ruang organisasi serta aksi sosial.
           </p>
           <div class="pt-2">
             <a href="./about.html"
@@ -334,7 +357,7 @@
               Mari Terhubung
             </h2>
             <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              Kota Bogor, Indonesia
+              Kabupaten Bogor, Indonesia
             </p>
           </div>
 
@@ -343,24 +366,27 @@
               class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
               <span>GitHub</span>
             </a>
-            <a href="#" aria-disabled="true"
+            <a href="https://www.linkedin.com/in/muhamad-farhan-kentcy" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-500 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400"
-              title="Slot URL LinkedIn">
+              title="www.linkedin.com/in/muhamad-farhan-kentcy">
               <span>LinkedIn</span>
             </a>
             <!-- Ganti dengan link Instagram kamu -->
-            <a href="https://instagram.com/USERNAME_IG_KAMU" target="_blank" rel="noopener noreferrer"
+            <a href="https://www.instagram.com/farhanfrisia.id?igsh=c3UyM2kyMnpmYzVo" target="_blank"
+              rel="noopener noreferrer"
               class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-2.75a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" />
+                <path
+                  d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-2.75a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" />
               </svg>
               <span>Instagram</span>
             </a>
             <!-- Ganti dengan link profil/invite Discord kamu -->
-            <a href="https://discord.com/users/USER_ID_KAMU" target="_blank" rel="noopener noreferrer"
+            <a href="https://discord.com/users/902901601549815808" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z" />
+                <path
+                  d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z" />
               </svg>
               <span>Discord</span>
             </a>
@@ -373,6 +399,10 @@
       </div>
     </footer>
   </main>
+
+  <audio id="bg-music" loop preload="metadata">
+    <source src="./assets/audio/about-music.mp3" type="audio/mpeg" />
+  </audio>
 
   <!-- Main Script -->
   <script src="./js/main.js"></script>
