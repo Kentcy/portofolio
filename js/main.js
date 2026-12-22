@@ -148,5 +148,10 @@ function initScrollReveal() {
     { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
   );
 
-  targets.forEach((el) => observer.observe(el));
+  // Jeda singkat agar transisi awal di #home terlihat halus saat halaman pertama kali dibuka
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      targets.forEach((el) => observer.observe(el));
+    }, 60);
+  });
 }
