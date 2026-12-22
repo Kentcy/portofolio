@@ -14,3 +14,15 @@
 .hero-fade-in {
   animation: heroFadeIn 0.6s ease-out both;
 }
+
+/* Animasi Scroll Halus */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
