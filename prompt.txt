@@ -1,4 +1,0 @@
-PR sebelumnya sudah saya merge ke `main`.
-Sekarang kerjakan Issue #11: [tempel link issue] dengan alur Git Workflow & PR yang sama seperti tadi.
-
-Buat branch baru `feat/home-sections` dan pastikan commit message mencantumkan `(closes #11)`.
