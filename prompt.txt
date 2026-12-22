@@ -1,34 +1,4 @@
-Tolong buatkan file isu.md di root folder proyek ini sebagai blueprint dan daftar GitHub Issues untuk pembuatan website portofolio pribadi saya. Jangan buat kode website atau jalankan gh issue create dulu—cukup buatkan file isu.md saja agar saya bisa review terlebih dahulu.
+PR sebelumnya sudah saya merge ke `main`.
+Sekarang kerjakan Issue #11: [tempel link issue] dengan alur Git Workflow & PR yang sama seperti tadi.
 
-Gunakan detail dan spesifikasi berikut di dalam isu.md:
-
-### 1. Tech Stack & Hosting
-- HTML5, Tailwind CSS (via CDN), dan Vanilla JavaScript (zero build step agar langsung jalan di GitHub Pages).
-- Pastikan semua path aset/script menggunakan relative path (./) supaya tidak broken atau 404 saat di-deploy dari branch main (root) di GitHub Pages.
-
-### 2. Struktur Folder yang Diinginkan
-belajar vibe code/
-├── index.html          # Halaman utama portofolio
-├── js/
-│   └── main.js         # Interaksi (mobile menu, dark mode, smooth scroll)
-├── assets/
-│   └── img/            # Foto profil & screenshot projek
-└── isu.md              # Dokumentasi rencana & daftar GitHub Issues
-
-### 3. Profil & Konten Utama
-- Nama: Muhamad Farhan
-- Role/Fokus: Mahasiswa Sistem Informasi (Semester 5, FINKOM UNBIN) | Front-End Web Developer, UI/UX Enthusiast & Calon Full-Stack Developer
-- Lokasi: Kota Bogor, Indonesia
-- GitHub: https://github.com/Kentcy
-- Skills: HTML, CSS, JavaScript, Materialize CSS, Tailwind CSS, Python, Django, Figma, Git & GitHub
-- Projects Showcase: Company Profile Website (Materialize CSS), Kalkulator JavaScript, dan 1 slot projek UI/UX / coming soon
-- Sertifikasi & Pengalaman: Dicoding Front-End Web Developer, Dicoding Machine Learning, kompetisi UI/UX, serta pengalaman organisasi/volunteer (BEM KM UNBIN & TurunTangan Kota Bogor)
-
-### 4. Rencana Pembagian GitHub Issues (Lengkap dengan Judul, Deskripsi & Checklist)
-1. Issue #1: Setup Struktur Folder & Boilerplate HTML (buat index.html, js/main.js, assets/img/, setup Tailwind CDN & relative path ./).
-2. Issue #2: Navbar Sticky & Dark/Light Mode (menu responsif mobile, tombol toggle dark/light mode yang tersimpan di localStorage).
-3. Issue #3: Hero & About Me Section (perkenalan singkat, tombol CTA ke projek & kontak, serta ringkasan latar belakang).
-4. Issue #4: Skills Section (grid tampilan keahlian teknis & tools).
-5. Issue #5: Projects Showcase (card projek dengan tombol/tautan demo & repository GitHub).
-6. Issue #6: Sertifikasi, Pengalaman & Contact Footer (daftar sertifikasi, pengalaman organisasi/volunteer, serta footer dengan link GitHub & LinkedIn).
-7. Issue #7: Optimasi & Deploy ke GitHub Pages (cek relative path, meta tags SEO dasar, dan panduan publish ke GitHub Pages).
+Buat branch baru `feat/home-sections` dan pastikan commit message mencantumkan `(closes #11)`.
