@@ -59,9 +59,216 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollSpy();
   initScrollReveal();
   initSkillCategorySwitcher();
+  initDetailToggles();
+  initMoreLists();
+  initAchievementMore();
+  initCertificateLightbox();
   initBackgroundMusicPlayer();
   initEducationGallery();
 });
+
+/**
+ * Membuka dan menutup detail kartu secara independen.
+ */
+function initDetailToggles() {
+  const toggles = document.querySelectorAll('[data-detail-toggle]');
+  if (!toggles.length) return;
+
+  toggles.forEach((toggle) => {
+    const panelId = toggle.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    const label = toggle.querySelector('[data-detail-toggle-label]');
+
+    if (!panel || !label) {
+      console.error('Detail toggle is missing its panel or label.');
+      return;
+    }
+
+    toggle.addEventListener('click', () => {
+      const isExpanded = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(isExpanded));
+      label.textContent = isExpanded ? 'Sembunyikan' : 'Lihat Detail';
+      panel.classList.toggle('is-open', isExpanded);
+      panel.setAttribute('aria-hidden', String(!isExpanded));
+      panel.inert = !isExpanded;
+    });
+  });
+}
+
+/**
+ * Menampilkan kartu tambahan pada tiap daftar secara terpisah.
+ */
+function initMoreLists() {
+  const toggles = document.querySelectorAll('[data-more-toggle]');
+  if (!toggles.length) return;
+
+  toggles.forEach((toggle) => {
+    const panelId = toggle.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    const label = toggle.querySelector('[data-more-toggle-label]');
+    const expandedLabel = toggle.getAttribute('data-expanded-label');
+    const collapsedLabel = toggle.getAttribute('data-collapsed-label');
+
+    if (!panel || !label || !expandedLabel || !collapsedLabel) {
+      console.error('More-items toggle is missing its panel, label, or label text.');
+      return;
+    }
+
+    toggle.addEventListener('click', () => {
+      const isExpanded = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(isExpanded));
+      label.textContent = isExpanded ? expandedLabel : collapsedLabel;
+      panel.classList.toggle('is-open', isExpanded);
+      panel.setAttribute('aria-hidden', String(!isExpanded));
+      panel.inert = !isExpanded;
+    });
+  });
+}
+
+/**
+ * Menampilkan item pencapaian tambahan secara terpisah dari daftar lainnya.
+ */
+function initAchievementMore() {
+  const toggle = document.querySelector('[data-achievement-more-toggle]');
+  if (!toggle) return;
+
+  const panelId = toggle.getAttribute('aria-controls');
+  const panel = panelId ? document.getElementById(panelId) : null;
+  const label = toggle.querySelector('[data-achievement-more-label]');
+
+  if (!panel || !label) {
+    console.error('Achievement toggle is missing its panel or label.');
+    return;
+  }
+
+  toggle.addEventListener('click', () => {
+    const isExpanded = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(isExpanded));
+    label.textContent = isExpanded ? 'Tampilkan Lebih Sedikit' : 'Lihat Selengkapnya';
+    panel.classList.toggle('is-open', isExpanded);
+    panel.setAttribute('aria-hidden', String(!isExpanded));
+    panel.inert = !isExpanded;
+  });
+}
+
+/**
+ * Membuka lightbox sertifikat PDF maupun gambar.
+ */
+function initCertificateLightbox() {
+  const triggers = document.querySelectorAll('[data-cert-open]');
+  if (!triggers.length) return;
+
+  const modal = document.getElementById('certificate-lightbox');
+  const title = document.getElementById('certificate-lightbox-title');
+  const issuer = document.getElementById('certificate-lightbox-issuer');
+  const date = document.getElementById('certificate-lightbox-date');
+  const description = document.getElementById('certificate-lightbox-description');
+  const image = document.getElementById('certificate-lightbox-image');
+  const pdf = document.getElementById('certificate-lightbox-pdf');
+  const fallback = document.getElementById('certificate-lightbox-fallback');
+  const closeButton = modal && modal.querySelector('[data-certificate-lightbox-close]');
+  const originalLink = document.getElementById('certificate-lightbox-original');
+  const originalLabel = document.getElementById('certificate-lightbox-original-label');
+  const verifyLink = document.getElementById('certificate-lightbox-verify');
+
+  if (
+    !modal || !title || !issuer || !date || !description || !image || !pdf ||
+    !fallback || !closeButton || !originalLink || !originalLabel || !verifyLink
+  ) {
+    console.error('Certificate lightbox is missing a required element.');
+    return;
+  }
+
+  let lastTrigger = null;
+  let activeFormat = null;
+
+  const closeModal = () => {
+    if (!modal.classList.contains('is-open')) return;
+
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    modal.inert = true;
+    document.body.classList.remove('overflow-hidden');
+    if (lastTrigger) lastTrigger.focus();
+  };
+
+  image.addEventListener('error', () => {
+    if (activeFormat !== 'image') return;
+    image.classList.add('hidden');
+    fallback.textContent = 'Gambar sertifikat tidak dapat dimuat.';
+    fallback.classList.remove('hidden');
+  });
+
+  pdf.addEventListener('load', () => {
+    if (activeFormat === 'pdf' && modal.classList.contains('is-open')) closeButton.focus();
+  });
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const card = trigger.closest(
+        '[data-cert-title][data-cert-issuer][data-cert-date][data-cert-desc]'
+      );
+      const file = trigger.dataset.certFile || (card && card.dataset.certFile);
+
+      if (!card || !file) {
+        console.error('Certificate lightbox trigger is missing certificate data.');
+        return;
+      }
+
+      const extension = file.split(/[?#]/, 1)[0].split('.').pop().toLowerCase();
+      const isPdf = extension === 'pdf';
+      const isImage = ['png', 'jpg', 'jpeg'].includes(extension);
+
+      if (!isPdf && !isImage) {
+        console.error(`Unsupported certificate file format: ${extension}`);
+        return;
+      }
+
+      lastTrigger = trigger;
+      title.textContent = card.dataset.certTitle;
+      issuer.textContent = `Penerbit: ${card.dataset.certIssuer}`;
+      date.textContent = `Tanggal: ${card.dataset.certDate}`;
+      description.textContent = card.dataset.certDesc;
+      fallback.classList.add('hidden');
+      image.classList.add('hidden');
+      pdf.classList.add('hidden');
+      originalLink.href = file;
+
+      if (isPdf) {
+        activeFormat = 'pdf';
+        pdf.src = file;
+        pdf.title = `Sertifikat ${card.dataset.certTitle}`;
+        pdf.classList.remove('hidden');
+        originalLabel.textContent = 'Buka PDF di Tab Baru';
+      } else {
+        activeFormat = 'image';
+        image.src = file;
+        image.alt = `Sertifikat ${card.dataset.certTitle}`;
+        image.classList.remove('hidden');
+        originalLabel.textContent = 'Buka Gambar Asli';
+      }
+
+      const verifyUrl = trigger.dataset.certUrl || card.dataset.certUrl;
+      verifyLink.hidden = !verifyUrl;
+      if (verifyUrl) verifyLink.href = verifyUrl;
+      else verifyLink.removeAttribute('href');
+
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      modal.inert = false;
+      document.body.classList.add('overflow-hidden');
+      closeButton.focus();
+    });
+  });
+
+  closeButton.addEventListener('click', closeModal);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeModal();
+  });
+}
 
 /**
  * Mengganti teknologi dan tools sesuai kategori keahlian yang dipilih.
